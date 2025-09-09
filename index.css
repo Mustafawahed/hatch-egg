@@ -1,0 +1,193 @@
+/* Basic Reset & Font */
+:root {
+  --background-main: #121212;
+  --background-surface: #1e1e1e;
+  --background-card: #252526;
+  --primary-text: #e0e0e0;
+  --secondary-text: #b0b0b0;
+  --accent-color: #0e83d1;
+  --accent-color-hover: #179fff;
+  --danger-color: #b71c1c;
+  --danger-color-hover: #d32f2f;
+  --border-color: #3c3c3c;
+}
+
+body {
+  background-color: var(--background-main);
+  color: var(--primary-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  padding-bottom: 160px; /* Space for the fixed footer */
+  text-align: right;
+  direction: rtl;
+}
+
+/* App Header */
+header {
+  background-color: var(--background-surface);
+  padding: 15px 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  color: var(--primary-text);
+  font-size: 22px;
+  margin: 0;
+}
+
+/* Main Content Area */
+main {
+  padding: 20px 15px;
+}
+
+/* Result Area */
+#result-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.result-card {
+  background-color: var(--background-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  text-align: right;
+}
+
+.result-card .result-content {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--primary-text);
+    font-size: 1.2em;
+    line-height: 1.9;
+    white-space: pre-wrap; /* To respect newlines from the result string */
+}
+
+.result-card .result-footer {
+    margin-top: 15px;
+    margin-bottom: 0;
+    font-size: 14px;
+    text-align: center;
+    color: var(--secondary-text);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--secondary-text);
+    padding: 40px 20px;
+    margin-top: 30px;
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+}
+
+/* Fixed Footer Form */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--background-surface);
+    padding: 15px;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+    z-index: 100;
+    border-top: 1px solid var(--border-color);
+}
+
+#calculation-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "bird date"
+        "button button";
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+#bird-group { grid-area: bird; }
+#date-group { grid-area: date; }
+#calculate-btn { grid-area: button; }
+
+
+.form-group label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--secondary-text);
+}
+
+select, input[type="text"] {
+  background-color: #3c3c3c;
+  color: var(--primary-text);
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(14, 131, 209, 0.5);
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d4d4d4' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 12px center;
+  padding-right: 12px;
+  padding-left: 30px;
+}
+
+#calculate-btn {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  width: 100%;
+}
+
+#calculate-btn:hover {
+  background: var(--accent-color-hover);
+}
+
+#calculate-btn:active {
+  background: #0d5a8c;
+  transform: scale(0.98);
+}
+
+/* Animation for the result card */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-card.animate {
+  animation: fadeInUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
